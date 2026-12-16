@@ -1,0 +1,17 @@
+{
+  "name": "smart-task-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Task Management System - Full-stack MERN application",
+  "scripts": {
+    "install:client": "npm install --prefix client",
+    "install:server": "npm install --prefix server",
+    "install:all": "npm run install:client && npm run install:server",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "build:client": "npm run build --prefix client",
+    "test:server": "npm test --prefix server",
+    "test:client": "npm test --prefix client",
+    "test": "npm run test:server && npm run test:client"
+  }
+}
