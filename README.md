@@ -278,31 +278,28 @@ Add real application screenshots here after running the project.
 
 ### Login
 
-![Login screen](C:\Users\B.Maneesh\OneDrive\Desktop\images\login.png)
+![Login screen](screenshots/Login.png)
 
 ### Dashboard
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](screenshots/Dashboard.png)
 
 ### Projects
 
-![Projects](docs/screenshots/projects.png)
+![Projects](screenshots/Projects.png)
 
 ### Kanban Board
 
-![Kanban board](docs/screenshots/kanban.png)
+![Kanban board](screenshots/Kanbanboard.png)
 
-### Task Filters
-
-![Task filtering](docs/screenshots/task-filters.png)
 
 ### Analytics
 
-![Analytics](docs/screenshots/analytics.png)
+![Analytics](screenshots/Analytics.png)
 
 ### Notifications
 
-![Real-time notifications](docs/screenshots/notifications.png)
+![Real-time notifications](screenshots/Notifications.png)
 
 ## Code0 AI-Assisted Development Activities
 
