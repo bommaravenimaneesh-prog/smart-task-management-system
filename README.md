@@ -1,6 +1,6 @@
 # Smart Task Management System
 
-Smart Task Management System is a full-stack collaborative project and task management application built with the MERN stack. It provides authentication, role-based access, project collaboration, task workflows, analytics, comments, activity logs, and real-time notifications.
+A full-stack collaborative project and task management application built with the MERN stack. It provides authentication, role-based access, project collaboration, task workflows, analytics, comments, activity logs, and real-time notifications.
 
 ## Main Features
 
@@ -103,7 +103,7 @@ copy client\.env.example client\.env
 
 The root `.gitignore` excludes `.env` and `.env.*` files while keeping `.env.example` files available.
 
-### Server variables
+### Server Variables
 
 From `server/.env.example`:
 
@@ -118,7 +118,7 @@ From `server/.env.example`:
 
 Use a strong, unique value for `JWT_SECRET` in local and production environments.
 
-### Frontend variables
+### Frontend Variables
 
 From `client/.env.example`:
 
