@@ -278,7 +278,7 @@ Add real application screenshots here after running the project.
 
 ### Login
 
-![Login screen](docs/screenshots/login.png)
+![Login screen](C:\Users\B.Maneesh\OneDrive\Desktop\images\login.png)
 
 ### Dashboard
 
