@@ -303,3 +303,45 @@ Add real application screenshots here after running the project.
 ### Notifications
 
 ![Real-time notifications](docs/screenshots/notifications.png)
+
+## Code0 AI-Assisted Development Activities
+
+During the development of the Smart Task Management System, I used the Code0 AI assistant in VS Code to support selected coding, testing, debugging, code review, and documentation tasks. The following activities describe how I used the tool and verified its suggestions.
+
+### 1. Task Service Logic Improvement
+- **File:** `server/src/services/taskService.js`
+- **Activity:** Used Code0 to review and improve task filtering, sorting, overdue-task handling, and pagination.
+- **AI Assistance:** Helped improve the task query logic, added a whitelist for supported sorting fields, and ensured pagination was limited to a maximum of 100 records.
+- **My Verification:** Reviewed the updated service logic and checked that existing project-level authorization was preserved.
+- **Result:** Improved task filtering, sorting, and pagination reliability.
+
+### 2. Task Validation and Error Handling
+- **File:** `server/src/validators/taskValidator.js`
+- **Activity:** Used Code0 to identify and correct differences between task query validation and service-level sorting and pagination.
+- **AI Assistance:** Helped support additional sorting fields, handle invalid sorting values safely, and enforce the maximum pagination limit.
+- **My Verification:** Reviewed the validation rules and tested valid and invalid query inputs.
+- **Result:** Improved consistency between the API validation layer and task service.
+
+### 3. Integration Test Development
+- **File:** `server/tests/integration/tasksAndComments.test.js`
+- **Activity:** Used Code0 to add integration test cases for task sorting, filtering, and pagination.
+- **AI Assistance:** Helped create test cases for supported sorting fields, invalid sorting values, normal pagination, and pagination limits.
+- **My Verification:** Executed the backend test suite and reviewed the test results.
+- **Result:** The latest reported backend test run passed 46 tests across 10 test files.
+
+### 4. Final Code Review and Quality Checks
+- **Activity:** Used Code0 to perform a final review of the project and identify possible inconsistencies and improvement areas.
+- **AI Assistance:** Helped identify validation mismatches, test execution issues, outdated documentation, and potential performance and security considerations.
+- **My Verification:** Reviewed the findings, checked the relevant source files, and ran the available backend and frontend tests.
+- **Result:** Improved project consistency and identified remaining optional improvements.
+
+### 5. Project Documentation
+- **File:** `README.md`
+- **Activity:** Used Code0 to improve the project's GitHub documentation.
+- **AI Assistance:** Helped organize the project overview, features, technology stack, frontend and backend architecture, installation instructions, environment configuration, and testing information.
+- **My Verification:** Reviewed the documentation against the implemented project structure and available test results.
+- **Result:** Created clearer project documentation to help developers understand, install, and run the application.
+
+### My Learning and Independent Verification
+
+I used Code0 as an AI development assistant rather than relying on it to complete the entire project. I reviewed the suggested changes, understood the relevant code, checked compatibility with existing modules, and ran tests to verify the implementation. This helped me improve my understanding of backend development, API validation, integration testing, debugging, and professional software development practices.
