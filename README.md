@@ -272,34 +272,27 @@ The following results were verified on the current project:
 - MongoDB ObjectId validation
 - Passwords excluded from normal user JSON responses
 
-## Screenshots
+## Application Screenshots
 
-Add real application screenshots here after running the project.
+The following screenshots show the main interfaces of the Smart Task Management System.
 
-### Login
+### 1. Login Page
+![Login Page](screenshots/login.png.jpeg)
 
-![Login screen](screenshots/Login.png)
+### 2. Dashboard
+![Dashboard](screenshots/Dashboard.png.jpeg)
 
-### Dashboard
+### 3. Projects
+![Projects](screenshots/Projects.png.jpeg)
 
-![Dashboard](screenshots/Dashboard.png)
+### 4. Kanban Board
+![Kanban Board](screenshots/Kanbanboard.png.jpeg)
 
-### Projects
+### 5. Analytics
+![Analytics](screenshots/Analytics.png.jpeg)
 
-![Projects](screenshots/Projects.png)
-
-### Kanban Board
-
-![Kanban board](screenshots/Kanbanboard.png)
-
-
-### Analytics
-
-![Analytics](screenshots/Analytics.png)
-
-### Notifications
-
-![Real-time notifications](screenshots/Notifications.png)
+### 6. Notifications
+![Notifications](screenshots/Notification.png.jpeg)
 
 ## Code0 AI-Assisted Development Activities
 
