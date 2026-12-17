@@ -293,6 +293,83 @@ describe('Tasks, Filtering, Comments & Activity APIs', () => {
     expect(assigneeRes.body.data.tasks).toHaveLength(1);
   });
 
+  it('validates sort fields and pagination limits through the HTTP API', async () => {
+    const { owner, projectId } = await setupTaskFilterFixtures();
+    const auth = `Bearer ${owner.token}`;
+
+    const defaultSort = await request(app)
+      .get(`/api/tasks?project=${projectId}`)
+      .set('Authorization', auth);
+    expect(defaultSort.status).toBe(200);
+
+    for (const sortBy of [
+      'createdAt',
+      'updatedAt',
+      'title',
+      'status',
+      'priority',
+      'deadline',
+      'position',
+    ]) {
+      const validSort = await request(app)
+        .get(`/api/tasks?project=${projectId}&sortBy=${sortBy}`)
+        .set('Authorization', auth);
+      expect(validSort.status).toBe(200);
+    }
+
+    const invalidSort = await request(app)
+      .get(`/api/tasks?project=${projectId}&sortBy=not_a_sort_field`)
+      .set('Authorization', auth);
+    expect(invalidSort.status).toBe(200);
+
+    const limit20 = await request(app)
+      .get(`/api/tasks?project=${projectId}&limit=20`)
+      .set('Authorization', auth);
+    expect(limit20.status).toBe(200);
+    expect(limit20.body.data.pagination.limit).toBe(20);
+
+    const limit100 = await request(app)
+      .get(`/api/tasks?project=${projectId}&limit=100`)
+      .set('Authorization', auth);
+    expect(limit100.status).toBe(200);
+    expect(limit100.body.data.pagination.limit).toBe(100);
+
+    const limit99999 = await request(app)
+      .get(`/api/tasks?project=${projectId}&limit=99999`)
+      .set('Authorization', auth);
+    expect(limit99999.status).toBe(200);
+    expect(limit99999.body.data.pagination.limit).toBe(100);
+
+    const limit0 = await request(app)
+      .get(`/api/tasks?project=${projectId}&limit=0`)
+      .set('Authorization', auth);
+    expect(limit0.status).toBe(400);
+
+    const page1 = await request(app)
+      .get(`/api/tasks?project=${projectId}&page=1&limit=2`)
+      .set('Authorization', auth);
+    expect(page1.status).toBe(200);
+    expect(page1.body.data.tasks).toHaveLength(2);
+    expect(page1.body.data.pagination).toMatchObject({
+      page: 1,
+      limit: 2,
+      total: 5,
+      totalPages: 3,
+    });
+
+    const page2 = await request(app)
+      .get(`/api/tasks?project=${projectId}&page=2&limit=2`)
+      .set('Authorization', auth);
+    expect(page2.status).toBe(200);
+    expect(page2.body.data.tasks).toHaveLength(2);
+    expect(page2.body.data.pagination).toMatchObject({
+      page: 2,
+      limit: 2,
+      total: 5,
+      totalPages: 3,
+    });
+  });
+
   it('combines overdue=true with status filters', async () => {
     const { owner, projectId } = await setupTaskFilterFixtures();
 

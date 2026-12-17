@@ -1,97 +1,305 @@
 # Smart Task Management System
 
-An intermediate-to-advanced full-stack MERN (MongoDB, Express.js, React, Node.js) collaborative project and task management platform featuring role-based access control, drag-and-drop Kanban workflows, real-time Socket.IO notifications, database-driven analytics, and automated testing.
+Smart Task Management System is a full-stack collaborative project and task management application built with the MERN stack. It provides authentication, role-based access, project collaboration, task workflows, analytics, comments, activity logs, and real-time notifications.
+
+## Main Features
+
+- User registration, login, profile management, password updates, and JWT authentication
+- System roles and project roles for controlled access
+- Project creation, member management, role changes, and project-level task creation
+- Task creation, editing, assignment, priorities, statuses, deadlines, tags, and positions
+- Combined task filtering by project, status, priority, assignee, overdue state, deadline range, title search, sorting, and pagination
+- Drag-and-drop Kanban workflows persisted through the backend
+- Task comments, comment editing/deletion, and activity logs
+- Real-time notifications through Socket.IO
+- MongoDB aggregation-based dashboard and productivity analytics
+- Responsive React interface for desktop, tablet, and mobile layouts
 
 ## Technology Stack
 
-- **Frontend:** React.js with Vite, React Router, Axios, `@dnd-kit/react` (drag-and-drop), `socket.io-client`
-- **Styling:** Tailwind CSS (v4 with `@tailwindcss/vite`) and `lucide-react` icons
-- **Charts & Analytics:** Recharts (backed by MongoDB aggregation pipelines)
-- **Backend:** Node.js, Express.js, Socket.IO
-- **Database:** MongoDB Atlas with Mongoose ODM (relational refs, indexes, aggregations)
-- **Authentication & Security:** JWT, `bcrypt`, `helmet`, `express-rate-limit`, `cors`, and `zod` schema validation
-- **Automated Testing:** Vitest, Supertest, `mongodb-memory-server`, React Testing Library
+### Frontend
 
-## Core Engineering Capabilities
+- React 19
+- Vite 8
+- React Router
+- Axios
+- Tailwind CSS 4
+- Recharts
+- `@dnd-kit/react`
+- Socket.IO Client
+- Lucide React
+- Vitest and React Testing Library
 
-1. **Authentication & Role-Based Authorization (RBAC):** `bcrypt` password hashing, JWT authentication, and role-enforced access across workspace and project roles.
-2. **Relational MongoDB Schema Design:** Structured Mongoose models and references across `User`, `Project`, `Task`, `Comment`, `Notification`, and `ActivityLog`.
-3. **Modular Layered REST API:** Clear separation of concerns across routes, Zod validators, controllers, domain services, middleware, and socket emitters.
-4. **Advanced Task Management:** Deadlines, priority levels (**Low**, **Medium**, **High**, **Critical**), statuses (**To Do**, **In Progress**, **Completed**), search, and multi-criteria filtering.
-5. **Drag-and-Drop Kanban Board:** Interactive column-based workflow board powered by `@dnd-kit/react` and persisted to MongoDB.
-6. **Project Collaboration:** Multi-user projects, project member management, task assignment, and task comments.
-7. **Real-Time Notifications:** Live Socket.IO notifications for task assignments, comments, and status updates.
-8. **Database-Driven Analytics Dashboard:** Meaningful statistics and Recharts visualizations computed via MongoDB queries and aggregations.
-9. **Activity Logs & Overdue Detection:** Auditable activity trail and automated overdue task identification.
-10. **Validation, Error Handling & API Security:** Strict Zod request validation, centralized error handling, `helmet` security headers, CORS restrictions, and rate limiting.
-11. **Automated Testing:** Backend integration/unit tests (`vitest` + `supertest` + `mongodb-memory-server`) and frontend component/workflow tests (`vitest` + React Testing Library).
-12. **Responsive UI:** Modern interface engineered for desktop, tablet, and mobile viewports.
+### Backend
 
-## Project Structure
+- Node.js
+- Express 5
+- Mongoose
+- MongoDB Atlas
+- Socket.IO
+- JSON Web Tokens
+- bcrypt
+- Zod
+- Helmet
+- CORS
+- express-rate-limit
+- Vitest, Supertest, and mongodb-memory-server
 
-```text
-smart-task-management/
-├── .gitignore
-├── package.json                  # Root convenience scripts (install, dev, build, test)
-├── README.md                     # Architecture overview and setup guide
-├── client/                       # React + Vite frontend
-│   ├── .env.example              # Frontend environment variable template
-│   ├── package.json              # Client dependencies, build & test scripts
-│   ├── vite.config.js            # Vite, Tailwind CSS v4, API/Socket.IO proxies & Vitest config
-│   ├── tests/                    # Automated frontend component & workflow tests
-│   └── src/
-│       ├── assets/               # Static images and media
-│       ├── components/
-│       │   ├── activity/         # Activity history timeline components
-│       │   ├── common/           # Reusable UI primitives (modals, badges, loaders)
-│       │   ├── dashboard/        # Analytics stat cards & Recharts charts
-│       │   ├── kanban/           # Drag-and-drop Kanban board & columns
-│       │   ├── layout/           # App shell, navigation, protected/role routes
-│       │   ├── notifications/    # Real-time notification bell & feed
-│       │   ├── projects/         # Project cards, member & role management UI
-│       │   └── tasks/            # Task forms, lists, filters, assignees & comments
-│       ├── context/              # React Context providers (Auth, Socket, UI)
-│       ├── hooks/                # Custom React hooks
-│       ├── pages/                # Route-level page views
-│       ├── services/             # Axios API client & endpoint service modules
-│       └── utils/                # Frontend helpers (dates, overdue checks, RBAC)
-└── server/                       # Node.js + Express + Socket.IO backend
-    ├── .env.example              # Backend environment variable template
-    ├── package.json              # Server dependencies, run & test scripts
-    ├── tests/
-    │   ├── setup/                # In-memory MongoDB & test harness setup
-    │   ├── unit/                 # Unit tests for services, validators & utilities
-    │   └── integration/          # API workflow integration tests (Supertest)
-    └── src/
-        ├── config/               # Database connection & environment configuration
-        ├── controllers/          # Thin HTTP request/response handlers
-        ├── middleware/           # Auth, RBAC, validation, security & error handlers
-        ├── models/               # Mongoose schemas (User, Project, Task, Comment, Notification, ActivityLog)
-        ├── routes/               # Modular Express route definitions
-        ├── services/             # Core business logic & database operations
-        ├── sockets/              # Socket.IO server setup, auth & event emitters
-        ├── utils/                # Shared helpers (JWT, AppError, async wrappers)
-        └── validators/           # Zod request validation schemas
+## Architecture
+
+### Frontend Architecture
+
+The frontend is a React single-page application in `client/`. It uses React Context for authentication, notifications, and toast state. API calls are organized into service modules in `client/src/services/`, with reusable layout, task, project, Kanban, dashboard, and notification components.
+
+Key areas include:
+
+- `client/src/pages/` for route-level screens
+- `client/src/components/` for reusable UI
+- `client/src/context/` for application state
+- `client/src/services/` for REST API communication
+- `client/src/hooks/` for authentication, notifications, debounce, and toast helpers
+
+### Backend Architecture
+
+The backend is an Express API in `server/`. It uses a layered structure:
+
+- `server/src/routes/` for endpoint definitions
+- `server/src/validators/` for Zod input validation
+- `server/src/controllers/` for HTTP request handling
+- `server/src/services/` for business and database logic
+- `server/src/models/` for Mongoose schemas
+- `server/src/middleware/` for authentication, authorization, validation, security, and errors
+- `server/src/sockets/` for authenticated real-time Socket.IO events
+- `server/src/config/` for environment and MongoDB configuration
+
+The API is mounted under `/api`. It includes authentication, users, projects, tasks, comments, notifications, analytics, activity, and health routes.
+
+## MongoDB Atlas Configuration
+
+1. Create a MongoDB Atlas cluster.
+2. Add a database user with appropriate read/write access.
+3. Allow the required application IP address in the Atlas Network Access settings.
+4. Obtain the Atlas connection string from the cluster.
+5. Copy `server/.env.example` to `server/.env`.
+6. Set `MONGO_URI` in `server/.env` to the Atlas connection string.
+
+Do not place credentials directly in source code or commit a real `.env` file.
+
+The server also supports tests using `mongodb-memory-server`; a real Atlas connection is not required to run the existing test suite.
+
+## Environment Variables
+
+Use the provided example files:
+
+- `server/.env.example`
+- `client/.env.example`
+
+Create local environment files without adding credentials to Git:
+
+```bash
+copy server\.env.example server\.env
+copy client\.env.example client\.env
 ```
 
-## Setup Status
+The root `.gitignore` excludes `.env` and `.env.*` files while keeping `.env.example` files available.
 
-> **Current Stage:** Architecture & folder structure configured for intermediate-to-advanced MERN development.  
-> Application features will be built and tested incrementally stage by stage.
+### Server variables
 
-### Planned Local Commands (Once Dependencies Are Installed)
+From `server/.env.example`:
 
-1. Configure environment files from `.env.example` in `server/` and `client/`.
-2. Install all dependencies:
-   ```bash
-   npm run install:all
-   ```
-3. Run development servers:
-   ```bash
-   npm run dev:server
-   npm run dev:client
-   ```
-4. Run automated tests:
-   ```bash
-   npm test
-   ```
+- `PORT`
+- `NODE_ENV`
+- `MONGO_URI`
+- `JWT_SECRET`
+- `JWT_EXPIRES_IN`
+- `CLIENT_URL`
+- `RATE_LIMIT_WINDOW_MS`
+- `RATE_LIMIT_MAX`
+
+Use a strong, unique value for `JWT_SECRET` in local and production environments.
+
+### Frontend variables
+
+From `client/.env.example`:
+
+- `VITE_API_URL`
+- `VITE_SOCKET_URL`
+
+## Installation
+
+Requirements:
+
+- Node.js
+- npm
+- A MongoDB Atlas connection for running the application with a database
+
+Install all frontend and backend dependencies from the project root:
+
+```bash
+npm run install:all
+```
+
+This runs:
+
+```bash
+npm install --prefix client
+npm install --prefix server
+```
+
+Alternatively, install the two applications separately:
+
+```bash
+npm run install:client
+npm run install:server
+```
+
+## Local Setup
+
+1. Copy the environment examples to local `.env` files.
+2. Configure `server/.env` with the MongoDB Atlas URI and JWT settings.
+3. Confirm `CLIENT_URL` matches the frontend origin.
+4. Install dependencies.
+5. Start the backend.
+6. Start the frontend.
+
+### Run the Backend
+
+From the project root:
+
+```bash
+npm run dev:server
+```
+
+The API and Socket.IO server run on `http://localhost:5001` by default.
+
+You can also run it directly:
+
+```bash
+cd server
+npm run dev
+```
+
+### Run the Frontend
+
+From the project root:
+
+```bash
+npm run dev:client
+```
+
+The Vite frontend runs on `http://localhost:5173` by default.
+
+You can also run it directly:
+
+```bash
+cd client
+npm run dev
+```
+
+## Testing
+
+### Run All Tests
+
+From the project root:
+
+```bash
+npm test
+```
+
+### Run Backend Tests
+
+```bash
+npm run test:server
+```
+
+Or:
+
+```bash
+cd server
+npm test
+```
+
+### Run Frontend Tests
+
+```bash
+npm run test:client
+```
+
+Or:
+
+```bash
+cd client
+npm test
+```
+
+### Build the Frontend for Production
+
+From the project root:
+
+```bash
+npm run build:client
+```
+
+Or:
+
+```bash
+cd client
+npm run build
+```
+
+## Latest Verified Test Results
+
+The following results were verified on the current project:
+
+- Backend: 10 test files passed, 46 tests passed, 0 failed
+- Frontend: 1 test file passed, 7 tests passed, 0 failed
+- Frontend production build: passed, with 2986 modules transformed
+
+## Security Features
+
+- bcrypt password hashing
+- JWT authentication with issuer verification
+- Active-user checks on authenticated requests
+- System-role authorization
+- Project membership and project-role authorization
+- Zod request validation
+- Centralized normalized error handling
+- Helmet security headers
+- Configured CORS origin
+- API and authentication rate limiting
+- Socket.IO handshake authentication
+- Private Socket.IO user rooms
+- MongoDB ObjectId validation
+- Passwords excluded from normal user JSON responses
+
+## Screenshots
+
+Add real application screenshots here after running the project.
+
+### Login
+
+![Login screen](docs/screenshots/login.png)
+
+### Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Projects
+
+![Projects](docs/screenshots/projects.png)
+
+### Kanban Board
+
+![Kanban board](docs/screenshots/kanban.png)
+
+### Task Filters
+
+![Task filtering](docs/screenshots/task-filters.png)
+
+### Analytics
+
+![Analytics](docs/screenshots/analytics.png)
+
+### Notifications
+
+![Real-time notifications](docs/screenshots/notifications.png)

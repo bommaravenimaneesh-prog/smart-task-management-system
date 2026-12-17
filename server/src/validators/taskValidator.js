@@ -121,9 +121,23 @@ export const taskFilterQuerySchema = z.object({
     .optional(),
   search: z.string().trim().max(100).optional(),
   sortBy: z
-    .enum(['createdAt', 'deadline', 'priority', 'position', 'updatedAt'])
+    .enum([
+      'createdAt',
+      'updatedAt',
+      'title',
+      'status',
+      'priority',
+      'deadline',
+      'position',
+    ])
+    .catch('createdAt')
     .default('createdAt'),
   sortOrder: z.enum(['asc', 'desc']).default('desc'),
   page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(100).default(20),
+  limit: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .transform((value) => Math.min(value, 100))
+    .default(20),
 });
